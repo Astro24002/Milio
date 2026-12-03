@@ -1,8 +1,8 @@
 # Milio Workbench
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [Simplified Chinese](README.zh-CN.md)
 
-**明烛 科研工作台** — a personal research desktop workspace for Windows 10 and Windows 11 (x64). Built with Tauri 2, React, TypeScript, and Vite.
+**Milio Workbench** is a personal research desktop workspace for Windows 10 and Windows 11 (x64). Built with Tauri 2, React, TypeScript, and Vite.
 
 The project currently provides the application foundation, navigation, and basic interactions. Module-specific features will be defined and implemented in later iterations. No sample research data is included.
 
