@@ -1,136 +1,140 @@
-# 明烛 科研工作台 · Milio Workbench
+# Milio Workbench
 
-面向 Windows 10 / Windows 11（x64）的个人科研桌面应用。采用 Tauri 2 + React + TypeScript + Vite，当前阶段仅搭建工程、功能区框架和基础交互。各功能区的业务内容留待后续讨论，不包含演示业务数据。
+**English** | [简体中文](README.zh-CN.md)
 
-## 项目状态
+**明烛 科研工作台** — a personal research desktop workspace for Windows 10 and Windows 11 (x64). Built with Tauri 2, React, TypeScript, and Vite.
 
-当前版本为 `0.1.0`，处于工程初始化和框架开发阶段。
+The project currently provides the application foundation, navigation, and basic interactions. Module-specific features will be defined and implemented in later iterations. No sample research data is included.
 
-| 内容 | 当前状态 |
+## Project status
+
+The current version is `0.1.0`, the initial application scaffold.
+
+| Area | Status |
 | --- | --- |
-| 项目命名、目录结构、Tauri 桌面工程 | 已完成 |
-| 11 个功能区导航、空白页面和基础交互 | 已完成 |
-| 浏览器 HTML 交互预览 | 已完成 |
-| Windows 标准版、离线完整版构建脚本 | 已配置，待 Windows 构建验证 |
-| Release 自动构建、校验和、安装包上传 | 已配置，待首次 GitHub Actions 运行验证 |
-| 各功能区业务内容 | 待逐项讨论、填充 |
-| Windows 10 / 11 实机验证 | 待用户验证 |
+| Project identity, directory structure, and Tauri desktop foundation | Complete |
+| Navigation, empty pages, and basic interactions for all 11 modules | Complete |
+| Interactive HTML preview in the browser | Complete |
+| Standard and offline Windows installer scripts | Configured; Windows build verification pending |
+| Release builds, checksums, and installer uploads | Configured; first GitHub Actions run pending |
+| Module-specific features | To be discussed and implemented individually |
+| Windows 10 / 11 testing on actual devices | Pending user verification |
 
-## 安装与使用
+## Installation
 
-安装包发布后，可在 [GitHub Releases](https://github.com/Astro24002/Milio/releases) 下载对应版本：
+Once published, installers will be available on [GitHub Releases](https://github.com/Astro24002/Milio/releases):
 
-- **标准版**：文件名含 `standard`。优先复用电脑已有的 WebView2；如果缺失，安装过程会联网补装。
-- **离线完整版**：文件名含 `offline`。附带 WebView2 离线安装程序，适合安装时无法联网的电脑。
+- **Standard installer**: the filename includes `standard`. Reuses the installed WebView2 Runtime; downloads and installs it if missing.
+- **Offline installer**: the filename includes `offline`. Bundles the WebView2 offline installer for computers without an internet connection during installation.
 
-两种安装包任选其一即可。安装后从桌面或开始菜单打开 **Milio Workbench**；无需启动浏览器或运行开发命令。
+Choose either installer. After installation, open **Milio Workbench** from the desktop or Start menu. Users do not need to open a browser or run development commands.
 
-## 当前功能
+## Current features
 
-- 11 个功能区：总览、项目看板、科研看板、投稿管理、健康管理、心灵关怀、向上管理、每日复盘、成就殿堂、数据管理（数据看板）、系统设置。
-- 总览入口、侧栏导航、侧栏折叠、空状态和页面标题。
-- `Ctrl+K` 快速导航，支持中英文搜索、方向键、Enter 跳转、Esc 关闭。
-- 页面使用 hash 路由，支持浏览器前进、后退与刷新。
-- 本阶段先使用浏览器进行 HTML 交互预览，Windows 安装、启动和运行环境兼容性由用户实机验证。
+- 11 modules: Overview, Project Board, Research Board, Submission Management, Health Management, Wellbeing, Managing Up, Daily Reflection, Achievements, Data Management (Data Dashboard), and Settings.
+- Overview shortcuts, sidebar navigation, sidebar collapse, empty states, and page titles.
+- `Ctrl+K` quick navigation with Chinese and English search, arrow-key selection, Enter to navigate, and Esc to close.
+- Hash-based routing with browser back, forward, and refresh support.
+- Browser-based HTML interaction previews during this phase. Windows installation, startup, and runtime compatibility will be verified by the user on actual devices.
 
-## 浏览器开发
+## Browser development
 
-需要 Node.js 22 LTS 和 npm：
+Requires Node.js 22 LTS and npm:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-打开终端显示的地址，默认 `http://localhost:1420`。此模式不需要 Rust、WebView2 或 Windows 编译工具。
+Open the address printed in the terminal, normally `http://localhost:1420`. This mode does not require Rust, WebView2, or Windows build tools.
 
 ```bash
-npm run build          # TypeScript 检查 + 前端构建
-npm test               # 构建脚本测试
-npm run check:release  # 版本一致性检查
+npm run build          # TypeScript checks and frontend build
+npm test               # Build script tests
+npm run check:release  # Version consistency checks
 ```
 
-## Windows 桌面开发
+## Windows desktop development
 
-开发机需安装：
+Install the following on the development machine:
 
-1. Node.js 22 LTS。
-2. Rust stable，使用默认的 MSVC 工具链。
-3. Visual Studio Build Tools，勾选「使用 C++ 的桌面开发」，包含 Windows SDK。
-4. Microsoft Edge WebView2 Runtime。
+1. Node.js 22 LTS.
+2. Rust stable with the default MSVC toolchain.
+3. Visual Studio Build Tools with the **Desktop development with C++** workload and the Windows SDK.
+4. Microsoft Edge WebView2 Runtime.
 
 ```powershell
 npm ci
 npm run desktop:dev
 ```
 
-运行时无需安装 Rust、Node.js 或 Visual Studio；这些仅是开发、编译依赖。
+End users do not need Rust, Node.js, or Visual Studio. These are development and build dependencies only.
 
-## 两种 Windows 安装包
+## Windows installers
 
-两个独立的构建入口在 Windows 上运行：
+Run either of the two build commands on Windows:
 
 ```powershell
 npm run build:win:standard
 npm run build:win:offline
 ```
 
-| 版本 | WebView2 策略 | 输出目录 |
+| Variant | WebView2 installation policy | Output directory |
 | --- | --- | --- |
-| 标准版 `standard` | 复用已安装的 WebView2；缺失时联网下载安装 | `dist-installers/standard/` |
-| 离线完整版 `offline` | 内嵌 WebView2 离线安装程序；缺失时直接安装 | `dist-installers/offline/` |
+| Standard (`standard`) | Reuse the installed runtime; download and install it if missing | `dist-installers/standard/` |
+| Offline (`offline`) | Bundle the offline runtime installer and install it if missing | `dist-installers/offline/` |
 
-输出文件示例：
+Example output filenames:
 
 ```text
 Milio-Workbench_0.1.0_windows-x64_standard-setup.exe
 Milio-Workbench_0.1.0_windows-x64_offline-setup.exe
 ```
 
-各文件同时生成 SHA-256 校验文件。两个包使用相同的应用标识、应用名和版本，只是安装依赖的方式不同；安装任一版本即可，切换安装包类型仍属于同一应用。
+Each installer also has a SHA-256 checksum file. Both variants use the same application identifier, name, and version; only dependency installation differs. Install either variant. Switching installer types still installs or updates the same application.
 
-可以在任意系统预览构建参数而不执行编译：
+Preview the build configuration on any operating system without compiling:
 
 ```bash
 npm run build:win:standard -- --dry-run
 npm run build:win:offline -- --dry-run
 ```
 
-实际 Windows 安装包大小以 CI 产物为准。当前未配置代码签名证书。
+Actual installer sizes will be measured from CI artifacts. Code signing is not currently configured.
 
-## GitHub Actions 发布
+## GitHub Actions releases
 
-工作流：`.github/workflows/release-windows.yml`。
+Workflow: `.github/workflows/release-windows.yml`.
 
-1. 确保工程和工作流已经提交到 GitHub，工作流存在于默认分支。
-2. 更新 `package.json` 和 `src-tauri/Cargo.toml` 中的版本；`package-lock.json` 也需同步更新。Tauri 直接从 `package.json` 读取应用版本。
-3. 版本或 Rust 依赖变化后，运行 `cargo generate-lockfile --manifest-path src-tauri/Cargo.toml` 并提交 `src-tauri/Cargo.lock`。运行 `npm run check:release`、`npm test`、`npm run build` 完成发布前检查。
-4. 提交代码，为此提交创建对应的 `v版本号` 标签，例如 `v0.1.0`。
-5. 在 GitHub Releases 发布该标签对应的版本。
+1. Commit and push the project and workflow to GitHub. The workflow must exist on the default branch.
+2. Update the versions in `package.json` and `src-tauri/Cargo.toml`, and synchronize `package-lock.json`. Tauri reads the application version directly from `package.json`.
+3. After changing the version or Rust dependencies, run `cargo generate-lockfile --manifest-path src-tauri/Cargo.toml` and commit `src-tauri/Cargo.lock`. Run `npm run check:release`, `npm test`, and `npm run build` before releasing.
+4. Commit the changes and create a matching `v<version>` tag, such as `v0.1.0`, pointing to that commit.
+5. Publish the corresponding release on GitHub Releases.
 
-`release: published` 会自动触发正式版和预发布版构建：
+The `release: published` event triggers builds for both stable releases and prereleases:
 
-- 在 Windows runner 上并行构建标准版和离线完整版。
-- 检查 Release 标签与项目版本完全一致，防止错误版本被发布。
-- 使用 `npm ci` 和 Cargo 锁文件构建，分别缓存两类编译目录。
-- 两个包均成功后，汇总并验证校验和，再上传两个 `.exe` 和 `SHA256SUMS.txt` 到这次 Release。
-- 构建产物还会保留为 Actions artifacts（14 天），上传失败时可取回。
-- 使用内置 `GITHUB_TOKEN`，无需另建个人访问令牌。仅上传任务拥有 `contents: write` 权限。
+- Build the standard and offline installers in parallel on Windows runners.
+- Verify that the release tag exactly matches the project version.
+- Build with `npm ci` and the Cargo lockfile, with separate compilation caches for each variant.
+- Once both builds succeed, collect and verify checksums, then attach both `.exe` installers and `SHA256SUMS.txt` to the release.
+- Preserve build outputs as Actions artifacts for 14 days, so they can be recovered if uploading fails.
+- Use the built-in `GITHUB_TOKEN`; no personal access token is required. Only the upload job has `contents: write` permission.
 
-支持在 Actions 页面选择 **Windows installers → Run workflow**，输入一个已存在的 Release 标签重建。重跑会覆盖该 Release 中同名的产物，不会创建新版本。
+To rebuild an existing release, select **Windows installers → Run workflow** in the Actions tab and enter its tag. A rerun replaces release assets with the same filenames and does not create a new release.
 
-如果以后用另一个工作流发布 Release，需要注意：使用默认 `GITHUB_TOKEN` 触发的事件通常不会启动另一个工作流，届时应改成复用构建工作流或使用合适的发布凭据。
+If releases are later published by another workflow, note that events generated using the default `GITHUB_TOKEN` generally do not trigger another workflow. Use a reusable build workflow or appropriate release credentials in that case.
 
-## 项目结构
+## Project structure
 
 ```text
-src/                         HTML 交互界面与功能区配置
-src-tauri/                   Tauri/Rust 工程、权限与安装包配置
-scripts/build-windows-*.mjs   标准版、离线版独立构建入口及共用逻辑
-.github/workflows/            Windows Release 自动构建和上传
-assets/milio.svg              可编辑的应用图标源文件
+src/                         Interactive HTML interface and module definitions
+src-tauri/                   Tauri/Rust application, permissions, and installer configuration
+scripts/build-windows-*.mjs   Standard/offline build entry points and shared build logic
+.github/workflows/           Automated Windows release builds and uploads
+assets/milio.svg             Editable application icon source
 ```
 
-## 验证边界
+## Verification scope
 
-前端构建、脚本测试和配置检查可以在当前开发环境完成。真实 Windows 安装包的编译由 GitHub Windows runner 执行；Win10/Win11 安装、升级、首次启动、离线环境下安装 WebView2 等行为需要实机验证。
+Frontend builds, build script tests, and configuration checks can run in the current development environment. Windows installer compilation runs on GitHub's Windows runners. Installation, upgrades, first launch, and offline WebView2 installation on Windows 10 / 11 require verification on actual devices.
